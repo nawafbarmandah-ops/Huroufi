@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حروفي – تعلّم العربية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مرح ودافئ، كلمات قليلة وكبيرة للأطفال
+   IDEA: دفتر ألعاب الحروف مع رفيق آلي اسمه «زيزو» يشجّع الطفل
+   PICTURE: الحرف كبيراً بخط النسخ، وزيزو يحتفل مع كل إجابة
+   COLOUR+TYPE: أبيض، فضي، أزرق؛ Baloo Bhaijaan للواجهة و Noto Naskh للحروف
+   LAYOUT: شريط أزرق علوي فيه المستوى، تبويبات، ثم لوحة النشاط */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--card:light-dark(#f4f6f9,#13233a);--ink:light-dark(#14213a,#eef3fa);--mute:light-dark(#5f6d82,#9fb0c7);--blue:light-dark(#1e6fd9,#5aa2ff);--deep:#0b3d91;--silver:light-dark(#c3ccd8,#3a4d68);--line:light-dark(#d9e0e9,#24395a);--soft:light-dark(#eaf2fd,#16304f);--no:#d9534f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.ar{font-family:"Noto Naskh Arabic","Baloo Bhaijaan 2",serif;font-weight:700}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px)}
+.btn{min-height:48px;padding:6px 20px;border-radius:16px;background:var(--blue);color:#fff;font-weight:700;box-shadow:0 4px 0 var(--deep);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.sil{background:linear-gradient(#f1f4f8,#c9d2dd);color:#14213a;box-shadow:0 4px 0 #9aa6b6}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0 0 4px}
+.hint{color:var(--mute);margin:0 0 18px}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-22px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(135deg,#1e6fd9,#0b3d91);color:#fff;padding:18px 0 0}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:58px;height:58px;flex:none}
+.top h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1}
+.top p{margin:2px 0 0;font-weight:500;opacity:.9}
+.lvl{margin-inline-start:auto;background:rgb(255 255 255/.14);border:2px solid rgb(255 255 255/.35);border-radius:20px;padding:8px 14px;min-width:220px}
+.lvl .t{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.lvl .t span{display:flex;align-items:center;gap:4px}.lvl svg{width:22px;height:22px}
+.bar{height:12px;border-radius:9px;background:rgb(255 255 255/.25);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e9eef5,#ffffff);border-radius:9px;transition:width .5s}
+.lvl small{opacity:.85;font-size:13px}
+.lvl.pop{animation:pop .5s}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 0;scrollbar-width:none}
+.tab{flex:none;min-height:52px;padding:8px 22px;border-radius:18px 18px 0 0;font-weight:800;font-size:18px;color:#fff;background:rgb(255 255 255/.16)}
+.tab[aria-selected=true]{background:var(--bg);color:var(--blue)}
+.voice{display:none;margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#c9d2dd"/><circle cx="30" cy="30" r="22" fill="#fff"/><text x="30" y="42" text-anchor="middle" font-size="34" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#1e6fd9">ح</text></svg>
+    <div><h1>حروفي</h1><p>العب مع زيزو وتعلّم العربية</p></div>
+    <div class="lvl" id="lvl">
+      <div class="t"><span id="lvlName">المستوى 1</span><span><svg viewBox="0 0 24 24"><path fill="#ffffff" stroke="#c9d2dd" stroke-width="1.2" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z"/></svg><b id="starN">0</b></span></div>
+      <div class="bar"><i id="barI"></i></div>
+      <small id="lvlNext"></small>
+    </div>
+  </div>
+  <div class="wrap"><nav class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-v="letters">الحروف</button>
+    <button class="tab" role="tab" data-v="harakat">الحركات</button>
+    <button class="tab" role="tab" data-v="listen">النطق</button>
+    <button class="tab" role="tab" data-v="write">الكتابة</button>
+  </nav></div>
+</header>
+<div class="wrap"><p class="voice" id="voiceNote">لم نجد صوتاً عربياً في هذا الجهاز، لذلك قد يكون النطق غير دقيق. يمكنك إضافة صوت عربي من إعدادات الجهاز (تحويل النص إلى كلام).</p></div>
+
+<style>
+.view{display:none;padding:26px 0 150px}.view.on{display:block}
+.detail{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;margin-bottom:22px}
+.bigL{font-size:clamp(130px,24vw,200px);line-height:1.15;text-align:center;color:var(--blue);background:var(--bg);border:2px solid var(--line);border-radius:22px;cursor:pointer}
+.dname{font-size:clamp(28px,4vw,38px);font-weight:800;margin:0}
+.forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.forms div{background:var(--bg);border-radius:14px;text-align:center;padding:6px 2px}
+.forms b{display:block;font-size:clamp(30px,5vw,42px);line-height:1.5}
+.forms small{color:var(--mute);font-size:13px}
+.word{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:16px;padding:8px 14px;margin-bottom:12px;cursor:pointer}
+.word .em{font-size:44px}.word .ar{font-size:32px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px}
+.lt{aspect-ratio:1;border-radius:20px;font-size:40px;background:var(--card);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);line-height:1}
+.lt.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.lt:nth-child(3n+1):not(.sel){color:var(--blue)}.lt:nth-child(3n+2):not(.sel){color:light-dark(#0b3d91,#9cc6ff)}.lt:nth-child(3n):not(.sel){color:light-dark(#5f6d82,#c3ccd8)}
+@media(max-width:600px){.detail{grid-template-columns:1fr}}
+</style>
+<main class="wrap">
+<section class="view" id="v-letters">
+  <div class="detail">
+    <div class="bigL ar" id="dBig" role="button" tabindex="0" title="اضغط لتسمع">ب</div>
+    <div>
+      <p class="dname" id="dName"></p>
+      <div class="forms ar" id="dForms"></div>
+      <div class="word" id="dWord" title="اضغط لتسمع"></div>
+      <div class="row">
+        <button class="btn" id="dSay">🔊 اسمع الحرف</button>
+        <button class="btn alt" id="dToH">حركاته</button>
+        <button class="btn alt" id="dToW">اكتبه</button>
+      </div>
+    </div>
+  </div>
+  <div class="grid ar" id="lgrid"></div>
+</section>
+
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scroll-snap-type:x mandatory}
+.chip{flex:none;width:52px;height:52px;border-radius:14px;font-size:28px;background:var(--card);border:2px solid var(--line);scroll-snap-align:start}
+.chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hc{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:10px 12px 14px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.hc .ar{display:block;font-size:clamp(64px,12vw,96px);line-height:1.6;color:var(--blue)}
+.hc b{display:block;font-size:22px}.hc small{color:var(--mute);font-size:14px;line-height:1.4;display:block}
+.game{background:var(--soft);border-radius:26px;padding:clamp(16px,3vw,26px);text-align:center;margin-top:26px}
+.q{font-size:clamp(90px,16vw,130px);line-height:1.5;color:var(--blue)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.opt{min-height:64px;border-radius:18px;background:var(--bg);border:2px solid var(--line);font-weight:800;font-size:22px;box-shadow:0 4px 0 var(--line)}
+.opt.ar{font-size:42px;min-height:84px}
+.opt.ok{background:var(--blue);border-color:var(--blue);color:#fff;animation:pop .4s}
+.opt.no{background:var(--silver);border-color:var(--silver);opacity:.6;animation:shake .3s}
+.msg{min-height:34px;font-weight:800;font-size:20px;margin:12px 0 0}
+@media(max-width:480px){.hgrid{gap:8px}.hc small{display:none}}
+</style>
+<section class="view" id="v-harakat">
+  <h2>الحركات الثلاث</h2><p class="hint">اختر حرفاً، ثم اضغط على كل بطاقة لتسمع صوته مع الفتحة والضمة والكسرة.</p>
+  <div class="chips ar" id="hchips"></div>
+  <div class="hgrid" id="hgrid"></div>
+  <div class="game">
+    <h2>ما اسم هذه الحركة؟</h2>
+    <div class="q ar" id="hq"></div>
+    <div class="opts" id="hopts"></div>
+    <p class="msg" id="hmsg"></p>
+  </div>
+</section>
+
+<style>
+.seg{display:inline-flex;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px;gap:4px;margin-bottom:16px}
+.seg button{min-height:44px;padding:4px 18px;border-radius:12px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.play{width:120px;height:120px;border-radius:50%;background:var(--blue);color:#fff;font-size:48px;box-shadow:0 6px 0 var(--deep);margin:6px auto 4px;display:grid;place-items:center}
+.play:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep)}
+.score{color:var(--mute);font-weight:700}
+</style>
+<section class="view" id="v-listen">
+  <h2>استمع واختر</h2><p class="hint">اضغط على الزر الأزرق لتسمع، ثم اختر الإجابة الصحيحة.</p>
+  <div class="seg" id="lmode"><button data-m="l" aria-pressed="true">الحروف</button><button data-m="w" aria-pressed="false">الكلمات</button></div>
+  <div class="game" style="margin-top:0">
+    <button class="play" id="lplay" aria-label="استمع">🔊</button>
+    <p class="score" id="lscore">صحيح متتالٍ: 0</p>
+    <div class="opts" id="lopts"></div>
+    <p class="msg" id="lmsg"></p>
+  </div>
+</section>
+
+<style>
+.wlay{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.pad{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto;background:var(--card);border:3px solid var(--line);border-radius:26px;overflow:hidden;touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.pad::after{content:"";position:absolute;inset:50% 8% auto;border-top:2px dashed var(--line);pointer-events:none}
+.cols{display:flex;gap:10px;margin:12px 0}
+.col{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}
+.col.sel{box-shadow:0 0 0 4px var(--ink)}
+.fsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.fsel button{min-height:48px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-weight:700}
+.fsel button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(max-width:700px){.wlay{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-write">
+  <h2>الكتابة</h2><p class="hint">مرّر إصبعك أو الفأرة فوق الحرف الباهت، ثم اضغط «تحقّق».</p>
+  <div class="chips ar" id="wchips"></div>
+  <div class="wlay">
+    <div class="pad" id="pad"><canvas id="cGuide"></canvas><canvas id="cDraw"></canvas></div>
+    <div>
+      <p class="dname" id="wName"></p>
+      <div class="fsel" id="wforms"></div>
+      <div class="cols" id="wcols"></div>
+      <div class="row">
+        <button class="btn" id="wcheck">تحقّق ✓</button>
+        <button class="btn alt" id="wclear">امسح</button>
+        <button class="btn sil" id="wnext">الحرف التالي</button>
+      </div>
+      <p class="msg" id="wmsg" style="text-align:start"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.buddy{position:fixed;bottom:12px;inset-inline-start:12px;display:flex;align-items:flex-end;gap:8px;z-index:5;pointer-events:none}
+.buddy svg{width:96px;height:110px;flex:none;filter:drop-shadow(0 6px 8px rgb(11 61 145/.25));pointer-events:auto;cursor:pointer}
+.buddy.hop svg{animation:hop .7s}
+.bub{background:var(--bg);border:2px solid var(--blue);border-radius:18px 18px 18px 4px;padding:8px 14px;font-weight:800;max-width:220px;box-shadow:0 4px 12px rgb(0 0 0/.12);margin-bottom:60px;transition:opacity .3s}
+.bub.hide{opacity:0}
+@media(max-width:600px){.buddy svg{width:70px;height:80px}.bub{font-size:15px;margin-bottom:44px}}
+</style>
+<div class="buddy" id="buddy" aria-live="polite">
+  <svg viewBox="0 0 100 115" id="bot" role="img" aria-label="زيزو">
+    <line x1="50" y1="6" x2="50" y2="20" stroke="#8a97aa" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="7" r="6" fill="#1e6fd9"/>
+    <rect x="12" y="18" width="76" height="60" rx="26" fill="#dfe5ec" stroke="#9aa6b6" stroke-width="3"/>
+    <rect x="22" y="28" width="56" height="38" rx="16" fill="#0b3d91"/>
+    <g id="eyes" fill="#9cd2ff"><ellipse cx="38" cy="45" rx="6" ry="8"/><ellipse cx="62" cy="45" rx="6" ry="8"/></g>
+    <path id="mouth" d="M40 56 Q50 63 60 56" stroke="#9cd2ff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="8" cy="48" r="7" fill="#c3ccd8"/><circle cx="92" cy="48" r="7" fill="#c3ccd8"/>
+    <rect x="28" y="80" width="44" height="28" rx="12" fill="#dfe5ec" stroke="#9aa6b6" stroke-width="3"/>
+    <circle cx="50" cy="94" r="6" fill="#1e6fd9"/>
+  </svg>
+  <div class="bub" id="bub">مرحباً! أنا زيزو، هيا نتعلّم معاً</div>
+</div>
+
+<script>
+{
+const D=[["ا","ألف","أرنب","🐇"],["ب","باء","بطة","🦆"],["ت","تاء","تفاحة","🍎"],["ث","ثاء","ثعلب","🦊"],["ج","جيم","جمل","🐫"],["ح","حاء","حصان","🐎"],["خ","خاء","خروف","🐑"],["د","دال","دب","🐻"],["ذ","ذال","ذرة","🌽"],["ر","راء","ريشة","🪶"],["ز","زاي","زرافة","🦒"],["س","سين","سمكة","🐟"],["ش","شين","شمس","☀️"],["ص","صاد","صاروخ","🚀"],["ض","ضاد","ضفدع","🐸"],["ط","طاء","طائرة","✈️"],["ظ","ظاء","ظرف","✉️"],["ع","عين","عنب","🍇"],["غ","غين","غيمة","☁️"],["ف","فاء","فيل","🐘"],["ق","قاف","قطة","🐈"],["ك","كاف","كتاب","📖"],["ل","لام","ليمون","🍋"],["م","ميم","موز","🍌"],["ن","نون","نحلة","🐝"],["ه","هاء","هدية","🎁"],["و","واو","وردة","🌹"],["ي","ياء","يد","✋"]];
+const H=[["فتحة","َ","صوت قصير مثل «اَ»، والفم مفتوح"],["ضمة","ُ","صوت قصير مثل «اُ»، والشفتان مضمومتان"],["كسرة","ِ","صوت قصير مثل «اِ»، والفم ينخفض"]];
+const RANKS=["مبتدئ صغير","مستكشف الحروف","صديق الكلمات","بطل الحروف","نجم العربية","فارس اللغة","أستاذ صغير"];
+const PER=10;
+const NJ="اأدذرزو",FL=["منفصل","في أول الكلمة","في الوسط","في آخر الكلمة"];
+const $=id=>document.getElementById(id),rnd=n=>Math.floor(Math.random()*n),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const forms=l=>NJ.includes(l)?[l,l,"ـ"+l,"ـ"+l]:[l,l+"ـ","ـ"+l+"ـ","ـ"+l];
+const base=l=>l==="ا"?"أ":l;
+let cur=1;
+
+/* صوت */
+let voice=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^ar[-_]SA/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null;$("voiceNote").style.display=v.length&&!voice?"block":"none"}catch(e){}};
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else $("voiceNote").style.display="block";
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.75;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+let ac=null;
+const tone=ok=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880,1100]:[220,180];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?"triangle":"square";o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime+i*.1);g.gain.exponentialRampToValueAtTime(.12,ac.currentTime+i*.1+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+i*.1+.18);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.1);o.stop(ac.currentTime+i*.1+.2)})}catch(e){}};
+const PRAISE=["أحسنت! 🌟","رائع جداً!","ممتاز يا بطل!","برافو!","عمل جميل!"];
+const CHEER=["أنت سريع كالصاروخ! 🚀","زيزو فخور بك!","نجمة جديدة لك ⭐","استمر يا بطل!","ذكاؤك يلمع!"];
+const TRY=["لا بأس، حاول مرة أخرى","أنت قريب جداً!","كل الأبطال يتعلّمون من المحاولة"];
+
+/* زيزو */
+let bt=null;
+const say=(t,happy)=>{const b=$("bub");b.textContent=t;b.classList.remove("hide");const m=$("mouth");m.setAttribute("d",happy===false?"M42 60 Q50 55 58 60":"M40 56 Q50 63 60 56");
+  if(happy){const bd=$("buddy");bd.classList.remove("hop");void bd.offsetWidth;bd.classList.add("hop")}
+  clearTimeout(bt);bt=setTimeout(()=>b.classList.add("hide"),3500)};
+$("bot").onclick=()=>say(["اضغط على أي حرف لتسمعه","كل 10 نجوم = مستوى جديد!","هل تعرف حرف "+D[cur][1]+"؟","أنا زيزو، صديقك في التعلّم"][rnd(4)],true);
+setTimeout(()=>$("bub").classList.add("hide"),4000);
+
+/* نجوم ومستويات */
+let stars=0;try{stars=+localStorage.getItem("huroufi-stars")||0}catch(e){}
+const showStars=()=>{const lv=Math.floor(stars/PER),rk=RANKS[Math.min(lv,RANKS.length-1)];$("starN").textContent=stars;$("lvlName").textContent="المستوى "+(lv+1)+" · "+rk;$("barI").style.width=(stars%PER)/PER*100+"%";$("lvlNext").textContent="بقي "+(PER-stars%PER)+" نجوم للمستوى التالي"};showStars();
+const addStar=()=>{stars++;try{localStorage.setItem("huroufi-stars",stars)}catch(e){}showStars();const s=$("lvl");s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop");
+  if(stars%PER===0){const lv=stars/PER;say("🎉 مستوى جديد! أصبحت: "+RANKS[Math.min(lv,RANKS.length-1)],true);tone(1);setTimeout(()=>tone(1),350)}
+  else say(CHEER[rnd(CHEER.length)],true)};
+const miss=()=>say(TRY[rnd(TRY.length)],false);
+
+/* تبويبات */
+const views=["letters","harakat","listen","write"];
+const go=v=>{if(!views.includes(v))v="letters";document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);if(v==="write")requestAnimationFrame(sizePad);if(v==="listen"&&lAns===null)lRound();if(v==="harakat"&&hAns===null)hRound()};
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.v)};
+addEventListener("hashchange",()=>go(location.hash.slice(1)));
+
+/* الحروف */
+$("lgrid").innerHTML=D.map((d,i)=>`<button class="lt" data-i="${i}" aria-label="${d[1]}">${d[0]}</button>`).join("");
+const showL=i=>{cur=i;const[l,n,w,e]=D[i];$("dBig").textContent=l;$("dName").textContent="حرف "+n;
+  $("dForms").innerHTML=forms(l).map((f,k)=>`<div><b>${f}</b><small>${FL[k]}</small></div>`).join("");
+  $("dWord").innerHTML=`<span class="em">${e}</span><span class="ar">${w}</span>`;
+  document.querySelectorAll(".lt").forEach(b=>b.classList.toggle("sel",+b.dataset.i===i));syncChips()};
+$("lgrid").onclick=e=>{const b=e.target.closest(".lt");if(b){showL(+b.dataset.i);speak(D[cur][1]);$("dBig").scrollIntoView({behavior:"smooth",block:"nearest"})}};
+$("dBig").onclick=$("dSay").onclick=()=>speak(D[cur][1]);
+$("dBig").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();speak(D[cur][1])}};
+$("dWord").onclick=()=>speak(D[cur][2]);
+$("dToH").onclick=()=>go("harakat");$("dToW").onclick=()=>go("write");
+
+/* الحركات */
+const chipsHTML=D.map((d,i)=>`<button class="chip" data-i="${i}">${d[0]}</button>`).join("");
+$("hchips").innerHTML=chipsHTML;$("wchips").innerHTML=chipsHTML;
+function syncChips(){document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("sel",+c.dataset.i===cur));renderH();renderW()}
+const hForm=(l,k)=>base(l)+H[k][1];
+function renderH(){const l=D[cur][0];$("hgrid").innerHTML=H.map((h,k)=>`<button class="hc" data-k="${k}"><span class="ar">${hForm(l,k)}</span><b>${h[0]}</b><small>${h[2]}</small></button>`).join("")}
+$("hgrid").onclick=e=>{const c=e.target.closest(".hc");if(c)speak(hForm(D[cur][0],+c.dataset.k))};
+document.querySelectorAll(".chips").forEach(c=>c.onclick=e=>{const b=e.target.closest(".chip");if(b)showL(+b.dataset.i)});
+let hAns=null;
+function hRound(){const k=rnd(H.length),l=D[rnd(D.length)][0];hAns=k;$("hq").textContent=hForm(l,k);$("hmsg").textContent="";
+  $("hopts").innerHTML=shuf([0,1,2]).map(i=>`<button class="opt" data-k="${i}">${H[i][0]}</button>`).join("")}
+$("hopts").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;
+  if(+b.dataset.k===hAns){b.classList.add("ok");tone(1);addStar();$("hmsg").textContent=PRAISE[rnd(5)];$("hopts").querySelectorAll(".opt").forEach(x=>x.disabled=true);setTimeout(hRound,1300)}
+  else{b.classList.add("no");b.disabled=true;tone(0);miss();$("hmsg").textContent="حاول مرة أخرى"}};
+
+/* النطق */
+let lMode="l",lAns=null,streak=0;
+$("lmode").onclick=e=>{const b=e.target.closest("button");if(!b)return;lMode=b.dataset.m;$("lmode").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));lRound()};
+function lRound(){const i=rnd(D.length);lAns=i;$("lmsg").textContent="";
+  const o=shuf([i,...shuf(D.map((_,k)=>k).filter(k=>k!==i)).slice(0,3)]);
+  $("lopts").innerHTML=o.map(k=>`<button class="opt ar" data-i="${k}">${lMode==="l"?D[k][0]:D[k][2]}</button>`).join("")}
+const lSay=()=>{if(lAns!==null)speak(lMode==="l"?D[lAns][1]:D[lAns][2])};
+$("lplay").onclick=lSay;
+$("lopts").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;
+  if(+b.dataset.i===lAns){b.classList.add("ok");tone(1);addStar();streak++;$("lmsg").textContent=PRAISE[rnd(5)];$("lopts").querySelectorAll(".opt").forEach(x=>x.disabled=true);setTimeout(()=>{lRound();lSay()},1400);if(streak===5)say("5 إجابات متتالية! أنت بطل خارق 🦸",true)}
+  else{b.classList.add("no");b.disabled=true;tone(0);streak=0;miss();$("lmsg").textContent="استمع مرة أخرى وحاول";setTimeout(lSay,500)}
+  $("lscore").textContent="صحيح متتالٍ: "+streak};
+
+/* الكتابة */
+const pad=$("pad"),cg=$("cGuide"),cd=$("cDraw"),gx=cg.getContext("2d"),dx=cd.getContext("2d");
+const COLS=["#1e6fd9","#0b3d91","#5aa2ff","#8a97aa","#14213a"];let col=COLS[0],wf=0,drawing=false,last=null;
+$("wcols").innerHTML=COLS.map((c,i)=>`<button class="col${i?"":" sel"}" data-c="${c}" style="background:${c}" aria-label="لون"></button>`).join("");
+$("wcols").onclick=e=>{const b=e.target.closest(".col");if(!b)return;col=b.dataset.c;$("wcols").querySelectorAll(".col").forEach(x=>x.classList.toggle("sel",x===b))};
+$("wforms").onclick=e=>{const b=e.target.closest("button");if(!b)return;wf=+b.dataset.f;renderW()};
+const glyph=()=>forms(D[cur][0])[wf];
+const fontFor=W=>`700 ${Math.round(W*(wf?0.5:0.62))}px "Noto Naskh Arabic", serif`;
+function drawGuide(ctx,W,fill){ctx.clearRect(0,0,W,W);ctx.font=fontFor(W);ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction="rtl";ctx.fillStyle=fill;ctx.fillText(glyph(),W/2,W*.5)}
+function sizePad(){const r=pad.clientWidth;if(!r)return;const dpr=Math.min(2,devicePixelRatio||1);[cg,cd].forEach(c=>{c.width=c.height=Math.round(r*dpr)});renderGuide()}
+function renderGuide(){const W=cg.width;if(!W)return;const t=document.documentElement.dataset.theme,dark=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);drawGuide(gx,W,dark?"rgba(255,255,255,.16)":"rgba(30,111,217,.15)");dx.clearRect(0,0,W,W)}
+function renderW(){$("wName").textContent="اكتب حرف "+D[cur][1];$("wforms").innerHTML=FL.map((f,i)=>`<button data-f="${i}" aria-pressed="${i===wf}">${f}</button>`).join("");$("wmsg").textContent="";renderGuide()}
+const pt=e=>{const r=cd.getBoundingClientRect();return[(e.clientX-r.left)*cd.width/r.width,(e.clientY-r.top)*cd.height/r.height]};
+cd.onpointerdown=e=>{drawing=true;last=pt(e);cd.setPointerCapture(e.pointerId);line(last,last)};
+cd.onpointermove=e=>{if(!drawing)return;const p=pt(e);line(last,p);last=p};
+cd.onpointerup=cd.onpointercancel=()=>{drawing=false};
+function line(a,b){dx.strokeStyle=col;dx.lineWidth=cd.width*.045;dx.lineCap=dx.lineJoin="round";dx.beginPath();dx.moveTo(a[0],a[1]);dx.lineTo(b[0],b[1]);dx.stroke()}
+$("wclear").onclick=()=>{dx.clearRect(0,0,cd.width,cd.height);$("wmsg").textContent=""};
+$("wnext").onclick=()=>showL((cur+1)%D.length);
+$("wcheck").onclick=()=>{const W=cd.width;if(!W)return;const m=document.createElement("canvas");m.width=m.height=W;const mx=m.getContext("2d");drawGuide(mx,W,"#000");
+  const A=mx.getImageData(0,0,W,W).data,B=dx.getImageData(0,0,W,W).data,st=Math.max(1,Math.round(W/150));let lt=0,cov=0,us=0,out=0;
+  for(let y=0;y<W;y+=st)for(let x=0;x<W;x+=st){const i=(y*W+x)*4,inL=A[i+3]>100,u=B[i+3]>100;if(inL){lt++;if(u)cov++}if(u){us++;if(!inL)out++}}
+  if(!us){$("wmsg").textContent="ابدأ بالكتابة فوق الحرف أولاً ✍️";return}
+  const c=cov/lt,o=out/us;
+  if(c>.55&&o<.7){tone(1);addStar();$("wmsg").textContent=PRAISE[rnd(5)]+" خطّك جميل"}
+  else{tone(0);miss();$("wmsg").textContent=c<=.55?"أكمل الحرف كله، بقي جزء لم تلوّنه":"حاول أن تبقى داخل الحرف"}};
+const ro=new ResizeObserver(()=>{if($("v-write").classList.contains("on"))sizePad()});ro.observe(pad);
+try{document.fonts.load('700 100px "Noto Naskh Arabic"',"بت").then(()=>renderGuide())}catch(e){}
+
+showL(1);go(location.hash.slice(1)||"letters");
+}
+</script>
+</body>
+</html>
